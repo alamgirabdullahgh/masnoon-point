@@ -59,7 +59,7 @@ public class UpdaterPlugin extends Plugin {
                 JSObject r = new JSObject();
                 r.put("tag", tag);
                 r.put("versionCode", BASE + n);
-                r.put("url", "https://github.com/" + REPO + "/releases/download/" + tag + "/Masnun-Ruqyah.apk");
+                r.put("url", "https://github.com/" + REPO + "/releases/download/" + tag + "/Masnoon-Point.apk");
                 call.resolve(r);
             } catch (Exception e) {
                 call.reject("check failed: " + e.getClass().getSimpleName());
@@ -69,7 +69,7 @@ public class UpdaterPlugin extends Plugin {
         }).start();
     }
 
-    // অ্যাপের APK "Masnun-Ruqyah.apk" নামে শেয়ার (ফাইলের নাম ApkShareProvider ঠিক করে)
+    // অ্যাপের APK "Masnoon-Point.apk" নামে শেয়ার (ফাইলের নাম ApkShareProvider ঠিক করে)
     @PluginMethod
     public void share(PluginCall call) {
         try {
@@ -78,10 +78,10 @@ public class UpdaterPlugin extends Plugin {
             Intent i = new Intent(Intent.ACTION_SEND);
             i.setType("application/vnd.android.package-archive");
             i.putExtra(Intent.EXTRA_STREAM, u);
-            i.putExtra(Intent.EXTRA_SUBJECT, "Masnun Ruqyah");
+            i.putExtra(Intent.EXTRA_SUBJECT, "Masnoon Point");
             i.setClipData(android.content.ClipData.newRawUri(ApkShareProvider.NAME, u));
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            Intent ch = Intent.createChooser(i, "Masnun Ruqyah শেয়ার করুন");
+            Intent ch = Intent.createChooser(i, "Masnoon Point শেয়ার করুন");
             ch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             c.startActivity(ch);
             call.resolve();
