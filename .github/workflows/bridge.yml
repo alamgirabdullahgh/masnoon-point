@@ -1,0 +1,21 @@
+name: Bridge release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "masnoon-ruqyah-এর রিলিজ ট্যাগ (যেমন v1.0.81)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy APK from masnoon-ruqyah under the old file name
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          curl -fL "https://github.com/alamgirabdullahgh/masnoon-ruqyah/releases/download/$TAG/Masnoon-Ruqyah.apk" -o Masnoon-Point.apk
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Masnoon Ruqyah $TAG (সেতু-আপডেট)" --notes "এই আপডেটের পর অ্যাপের নাম Masnoon Ruqyah; পরের আপডেট masnoon-ruqyah রিপো থেকে আসবে।" --latest
+          gh release upload "$TAG" Masnoon-Point.apk --clobber -R "$GITHUB_REPOSITORY"
